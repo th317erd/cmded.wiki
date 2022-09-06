@@ -1,3 +1,5 @@
-Welcome to the cmded wiki!
+# CMDed Documentation
 
-Coming soon! Stay tuned!
+Welcome to the CMDed documentation!
+
+Use the sidebar on the right to navigate the documentation.
