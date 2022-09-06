@@ -2,7 +2,7 @@
 
 
 
-#### <a name="function-CMDed"></a>function `CMDed`(`entryMethod`: `(context: RunnerContext) => Promise<boolean>` | `boolean`, `options`?: `RootOptions`): `Promise<object | undefined>` | `boolean` | `undefined`
+#### <a name="function-CMDed"></a>function `CMDed`(`entryMethod`: `((context: RunnerContext) => Promise<boolean>` | `boolean)`, `options`?: `RootOptions`): `Promise<object | undefined>` | `boolean` | `undefined`
 > Invoke command line argument parsing.
 > 
 >  The first argument is NOT a Runner, even though it has the signature
@@ -41,7 +41,7 @@
 >    ```
 >
 > **Arguments**:
->  * `entryMethod`: `(context: RunnerContext) => Promise<boolean>` | `boolean`
+>  * `entryMethod`: `((context: RunnerContext) => Promise<boolean>` | `boolean)`
 >      > Specify entry point to start executing matchers and Runners.
 >  * `options`?: `RootOptions`
 >      > Specify `rootOptions` for parsing.

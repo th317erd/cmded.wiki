@@ -56,12 +56,12 @@ A RunnerContext instance is passed as the first argument
 
 <br>
 
-#### <a name="method-clone"></a>method `RunnerContext::clone`(`options`: `RunnerContextOptions`): `RunnerContext`
+#### <a name="method-clone"></a>method `RunnerContext::clone`(`options`?: `RunnerContextOptions`): `RunnerContext`
 > Clone this RunnerContext, optionally
 >  providing "option" overrides for the clone.
 >
 > **Arguments**:
->  * `options`: `RunnerContextOptions`
+>  * `options`?: `RunnerContextOptions`
 >      > Any optional options to override. None need to be supplied.
 >      >      Any property that isn't supplied will just be inherited
 >      >      from the current RunnerContext that is being cloned.
@@ -112,7 +112,7 @@ A RunnerContext instance is passed as the first argument
 
 <br>
 
-#### <a name="method-fetch"></a>method `RunnerContext::fetch`(`scope`: `object` | `string`, `defaultValue`: `any`): `any`
+#### <a name="method-fetch"></a>method `RunnerContext::fetch`(`scope`?: `object` | `string`, `defaultValue`?: `any`): `any`
 > Fetch one or more properties from the "user context".
 >  The "user context" is RunnerContext.context,
 >  and is the current context object where parsed argument
@@ -135,12 +135,16 @@ A RunnerContext instance is passed as the first argument
 >  When using the "deep" pattern, only the "last part" of the path is
 >  returned as a key. In this case, you can see that the resulting key
 >  is `test`, which is the final part of `some.deep.key.test`.
+> 
+>  If no arguments are provided, then this is equivalent to calling
+>  `RunnerContext.context`, and the entire "user context" will be
+>  returned.
 >
 > **Arguments**:
->  * `scope`: `object` | `string`
+>  * `scope`?: `object` | `string`
 >      > The "scope" to fetch. This can be a string to fetch a single property
 >      >      from the context, or it can be an object with the shape `{ propertyName: defaultValueIfNotFound }`.
->  * `defaultValue`: `any`
+>  * `defaultValue`?: `any`
 >      > When the `scope` argument is a string, this specifies the default value
 >      >      to fallback to if the lookup results in an `undefined` value. When
 >      >      the `scope` argument is an object then this argument is ignored.
@@ -206,7 +210,7 @@ A RunnerContext instance is passed as the first argument
 
 <br>
 
-#### <a name="method-match"></a>method `RunnerContext::match`(`pattern`: `string` | `RegExp` | `Function(context: RunnerContext, options: object` | `undefined, index: number)` | `null` | `undefined`, `runner`: `Runner`, `options`: `object`): `Promise<boolean>` | `boolean`
+#### <a name="method-match"></a>method `RunnerContext::match`(`pattern`: `string` | `RegExp` | `Function(context: RunnerContext, options: object` | `undefined, index: number)` | `null` | `undefined`, `runner`: `Runner`, `options`?: `object`): `Promise<boolean>` | `boolean`
 > Match against an argument pattern.
 > 
 >  This will scan all arguments one by one until a match
@@ -268,7 +272,7 @@ A RunnerContext instance is passed as the first argument
 >      > The Runner to invoke upon successful match. The Runner method will be provided the
 >      >      "parser results" as the second argument, after those results are passed through the
 >      >      `formatParsedResult` Runner option... if any was supplied.
->  * `options`: `object`
+>  * `options`?: `object`
 >      > The options to pass to the parser and Runner. These will be passed as the second
 >      >      argument to the parser, and as the third argument to the Runner. These can be any
 >      >      user defined values needed for your parser/Runner. The built-in Runners can be
@@ -286,7 +290,7 @@ A RunnerContext instance is passed as the first argument
 
 <br>
 
-#### <a name="method-parse"></a>method `RunnerContext::parse`(`options`: `object`, `index`: `number`): `any`
+#### <a name="method-parse"></a>method `RunnerContext::parse`(`options`?: `object`, `index`?: `number`): `any`
 > Parse some arguments using the provided
 >  parser. By default, CMDed will use the
 >  `defaultParser` provided internally. However,
@@ -330,12 +334,13 @@ A RunnerContext instance is passed as the first argument
 >  application.</number></number>
 >
 > **Arguments**:
->  * `options`: `object`
+>  * `options`?: `object`
 >      > Any options you wish to provide to your parser. Internally,
 >      >      CMDed will provide the following options to a parser call:
 >      >      `{ consume: boolean, pattern: string, solo: boolean }`.
->  * `index`: `number`
->      > The argument index to start parsing at.
+>  * `index`?: `number`
+>      > The argument index to start parsing at. If none is provided,
+>      >      then `RunnerContext.args.currentIndex` will be used instead.
 >
 > **Return value**: `any`
 
@@ -385,7 +390,7 @@ A RunnerContext instance is passed as the first argument
 
 <br>
 
-#### <a name="method-showHelp"></a>method `RunnerContext::showHelp`(`path`: `string`): `void`
+#### <a name="method-showHelp"></a>method `RunnerContext::showHelp`(`path`?: `string`): `void`
 > Show the help to the user.
 > 
 >  Unlike when `showHelp` is called globally,
@@ -408,7 +413,7 @@ A RunnerContext instance is passed as the first argument
    different signature, so pay attention when calling them.
 >
 > **Arguments**:
->  * `path`: `string`
+>  * `path`?: `string`
 >      > A "dot notation" path to lookup inside the `help` object
 >      >      for showing the proper help. If none is provided, or
 >      >      not found in the `help` object, then the entire `help`
@@ -420,7 +425,7 @@ A RunnerContext instance is passed as the first argument
 
 <br>
 
-#### <a name="method-store"></a>method `RunnerContext::store`(`scope`: `object` | `string`, `value`: `any`): `void`
+#### <a name="method-store"></a>method `RunnerContext::store`(`scope`: `object` | `string`, `value`?: `any`): `void`
 > Store one or more properties into the "user context".
 >  The "user context" is RunnerContext.context,
 >  and is the current context object where parsed argument
@@ -448,7 +453,7 @@ A RunnerContext instance is passed as the first argument
 >      >      into the context, or it can be an object with the shape `{ propertyName: value }`.
 >      >      If an object is provided, then it will be "deep merged" into the underlying
 >      >      "user context".
->  * `value`: `any`
+>  * `value`?: `any`
 >      > When the `scope` argument is a string, this specifies the value
 >      >      to set onto the specified key. When the `scope` argument is
 >      >      an object, then this argument is ignored.
